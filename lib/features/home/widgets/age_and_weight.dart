@@ -1,29 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/style_manager.dart';
 
-class AgeAndWieghtCard extends StatefulWidget {
-  int age;
-  int wieght;
-  bool isAge;
+class AgeAndWieghtCard extends StatelessWidget {
+  final int age;
+  final int weight;
+  final bool isAge;
+  final VoidCallback onIncrement;
+  final VoidCallback onDecrement;
 
-  AgeAndWieghtCard({
+  const AgeAndWieghtCard({
     super.key,
     required this.age,
-    required this.wieght,
+    required this.weight,
     required this.isAge,
+    required this.onIncrement,
+    required this.onDecrement,
   });
 
-  @override
-  State<AgeAndWieghtCard> createState() => _AgeAndWieghtCardState();
-}
-
-class _AgeAndWieghtCardState extends State<AgeAndWieghtCard> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 25),
-        margin: EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.symmetric(vertical: 25),
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         decoration: BoxDecoration(
           color: Colors.grey.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(10),
@@ -31,39 +30,31 @@ class _AgeAndWieghtCardState extends State<AgeAndWieghtCard> {
         child: Column(
           children: [
             Text(
-              widget.isAge ? 'Age' : 'Weight',
+              isAge ? 'Age' : 'Weight',
               style: StyleManager.white30Bold,
             ),
             Text(
-              widget.isAge ? widget.age.toString() : widget.wieght.toString(),
+              isAge ? age.toString() : weight.toString(),
               style: StyleManager.white30Bold,
             ),
             Row(
-              mainAxisAlignment: .spaceAround,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      widget.isAge ? widget.age-- : widget.wieght--;
-                    });
-                  },
+                  onPressed: onDecrement,
                   style: ElevatedButton.styleFrom(
                     elevation: 10,
-                    shape: CircleBorder(),
+                    shape: const CircleBorder(),
                   ),
-                  child: Icon(Icons.remove),
+                  child: const Icon(Icons.remove),
                 ),
                 ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      widget.isAge ? widget.age++ : widget.wieght++;
-                    });
-                  },
+                  onPressed: onIncrement,
                   style: ElevatedButton.styleFrom(
                     elevation: 10,
-                    shape: CircleBorder(),
+                    shape: const CircleBorder(),
                   ),
-                  child: Icon(Icons.add),
+                  child: const Icon(Icons.add),
                 ),
               ],
             ),

@@ -2,21 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/bmi_model.dart';
 import 'package:flutter_application_1/core/colors_manager.dart';
 import 'package:flutter_application_1/core/style_manager.dart';
+import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
+import 'package:flutter_application_1/features/home/cubit/home_state.dart';
 import 'package:flutter_application_1/features/home/widgets/age_and_weight.dart';
 import 'package:flutter_application_1/features/home/widgets/gender_card.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  String genderName = '';
-  double height = 150;
-  int age = 20;
-  int weight = 70;
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,29 +27,29 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             SizedBox(height: 25),
-            Row(
-              children: [
-                GenderCard(
-                  icon: Icons.male,
-                  title: 'Male',
-                  isSelected: genderName == 'male',
-                  ontap: () {
-                    setState(() {
-                      genderName = 'male';
-                    });
-                  },
-                ),
-                GenderCard(
-                  icon: Icons.female,
-                  title: 'Female',
-                  isSelected: genderName == 'female',
-                  ontap: () {
-                    setState(() {
-                      genderName = 'female';
-                    });
-                  },
-                ),
-              ],
+            BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                return Row(
+                  children: [
+                    GenderCard(
+                      icon: Icons.male,
+                      title: 'Male',
+                      isSelected: state.gender == 'male',
+                      ontap: () {
+                        context.read<HomeCubit>().selectGender('male');
+                      },
+                    ),
+                    GenderCard(
+                      icon: Icons.female,
+                      title: 'Female',
+                      isSelected: state.gender == 'female',
+                      ontap: () {
+                        context.read<HomeCubit>().selectGender('female');
+                      },
+                    ),
+                  ],
+                );
+              },
             ),
             SizedBox(height: 25),
             Container(
@@ -64,33 +58,51 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: Colors.grey.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Column(
-                children: [
-                  Text('height', style: StyleManager.white30Bold),
-                  Text(
-                    '${height.toInt()} cm ',
-                    style: StyleManager.white30Bold,
-                  ),
-                  Slider(
-                    activeColor: ColorsManager.secColor,
-                    min: 100,
-                    max: 200,
-                    value: height,
-                    onChanged: (value) {
-                      setState(() {
-                        height = value;
-                      });
-                    },
-                  ),
-                ],
+              child: BlocBuilder<HomeCubit, HomeState>(
+                builder: (context, state) {
+                  return Column(
+                    children: [
+                      Text('height', style: StyleManager.white30Bold),
+                      Text(
+                        '${state.height.toInt()} cm ',
+                        style: StyleManager.white30Bold,
+                      ),
+                      Slider(
+                        activeColor: ColorsManager.secColor,
+                        min: 100,
+                        max: 200,
+                        value: state.height,
+                        onChanged: (value) {
+                          context.read<HomeCubit>().changeHeight(value);
+                        },
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
             SizedBox(height: 25),
-            Row(
-              children: [
-                AgeAndWieghtCard(isAge: true, age: age, wieght: weight),
-                AgeAndWieghtCard(isAge: false, age: age, wieght: weight),
-              ],
+            BlocBuilder<HomeCubit, HomeState>(
+              builder: (context, state) {
+                return Row(
+                  children: [
+                    AgeAndWieghtCard(
+                      isAge: true,
+                      age: state.age,
+                      weight: state.weight,
+                      onIncrement: context.read<HomeCubit>().incrementAge,
+                      onDecrement: context.read<HomeCubit>().decrementAge,
+                    ),
+                    AgeAndWieghtCard(
+                      isAge: false,
+                      age: state.age,
+                      weight: state.weight,
+                      onIncrement: context.read<HomeCubit>().incrementWeight,
+                      onDecrement: context.read<HomeCubit>().decrementWeight,
+                    ),
+                  ],
+                );
+              },
             ),
           ],
         ),
@@ -100,11 +112,12 @@ class _HomeScreenState extends State<HomeScreen> {
         width: double.infinity,
         child: ElevatedButton(
           onPressed: () {
+            final HomeState currState = context.read<HomeCubit>().state;
             final model = BmiModel(
-              gender: genderName,
-              height: height,
-              age: age,
-              weight: weight,
+              gender: currState.gender,
+              height: currState.height,
+              age: currState.age,
+              weight: currState.weight,
             );
             Navigator.pushNamed(context, 'result_screen', arguments: model);
           },
