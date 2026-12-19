@@ -1,22 +1,11 @@
+import 'package:flutter_application_1/core/note_model.dart';
+
 class HomeState {
-  final String gender;
-  final double height;
-  final int age;
-  final int weight;
+  final List<Note> notes;
+  final bool openEditor;
 
-  HomeState({
-    required this.gender,
-    required this.height,
-    required this.age,
-    required this.weight,
+  const HomeState({
+    this.notes = const [],
+    this.openEditor = false,
   });
-
-  HomeState copyWith({String? gender, double? height, int? age, int? weight}) {
-    return HomeState(
-      gender: gender ?? this.gender,
-      height: height ?? this.height,
-      age: age ?? this.age,
-      weight: weight ?? this.weight,
-    );
-  }
 }

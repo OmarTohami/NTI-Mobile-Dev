@@ -1,28 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
-import 'package:flutter_application_1/features/home/cubit/home_state.dart';
-import 'package:flutter_application_1/features/home/home_screen.dart';
-import 'package:flutter_application_1/features/result/result_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'features/home/cubit/home_cubit.dart';
+import 'features/home/home_screen.dart';
+
 void main() {
-  runApp(FirstApp());
+  runApp(const NotesApp());
 }
 
-class FirstApp extends StatelessWidget {
-  const FirstApp({super.key});
+class NotesApp extends StatelessWidget {
+  const NotesApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => HomeCubit(
-        HomeState(age: 20, height: 150, weight: 80, gender: 'Male'),
-      ),
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        home: HomeScreen(),
-        routes: {'result_screen': (context) => ResultScreen()},
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData.dark(),
+      routes: {
+        '/': (context) => BlocProvider(
+              create: (_) => HomeCubit(),
+              child: const HomeScreen(),
+            ),
+      },
     );
   }
 }

@@ -1,32 +1,57 @@
-import 'package:flutter_application_1/features/home/cubit/home_state.dart';
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/colors_manager.dart';
+import '../../../core/note_model.dart';
+import 'home_state.dart';
+
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(super.initialState);
+  HomeCubit() : super(const HomeState());
 
-  void selectGender(String selectedGender) {
-    emit(state.copyWith(gender: selectedGender));
+  final Random _random = Random();
+
+  void addNote({required String title, required String body}) {
+    final trimmedTitle = title.trim();
+    final trimmedBody = body.trim();
+
+    String finalTitle;
+    String finalBody;
+
+    if (trimmedTitle.isEmpty && trimmedBody.isEmpty) {
+      finalTitle = 'Title';
+      finalBody = 'Type something...';
+    } else if (trimmedTitle.isEmpty) {
+      finalTitle = '';
+      finalBody = trimmedBody;
+    } else if (trimmedBody.isEmpty) {
+      finalTitle = trimmedTitle;
+      finalBody = '';
+    } else {
+      finalTitle = trimmedTitle;
+      finalBody = trimmedBody;
+    }
+
+    var index = _random.nextInt(ColorsManager.noteColors.length);
+    if (state.notes.isNotEmpty &&
+        ColorsManager.noteColors[index] == state.notes.last.color) {
+      index = (index + 1) % ColorsManager.noteColors.length;
+    }
+
+    final note = Note(
+      title: finalTitle,
+      body: finalBody,
+      color: ColorsManager.noteColors[index],
+    );
+
+    emit(HomeState(notes: [...state.notes, note]));
   }
 
-  void changeHeight(double newheight) {
-    emit(state.copyWith(height: newheight));
+  void requestOpenEditor() {
+    emit(HomeState(notes: state.notes, openEditor: true));
   }
 
-  void incrementAge() {
-    emit(state.copyWith(age: state.age + 1));
-  }
-
-  void decrementAge() {
-    if(state.age <= 0) return;
-    emit(state.copyWith(age: state.age - 1));
-  }
-
-  void incrementWeight() {
-    emit(state.copyWith(weight: state.weight + 1));
-  }
-
-  void decrementWeight() {
-    if(state.weight <= 0) return;
-    emit(state.copyWith(weight: state.weight - 1));
+  void editorOpened() {
+    emit(HomeState(notes: state.notes, openEditor: false));
   }
 }

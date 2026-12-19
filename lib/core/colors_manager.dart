@@ -1,6 +1,15 @@
-import 'package:flutter/services.dart';
+import 'package:flutter/material.dart';
 
 class ColorsManager {
-  static const Color primalryColor = Color(0xff24263B);
-  static const Color secColor = Color(0xffE83D67);
+  static const Color background = Colors.black;
+  static const Color text = Colors.white;
+
+  static const List<Color> noteColors = [
+    Colors.pink,
+    Colors.orange,
+    Colors.green,
+    Colors.yellow,
+    Colors.cyan,
+    Colors.indigo,
+  ];
 }
