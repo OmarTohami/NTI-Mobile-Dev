@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/colors_manager.dart';
+import 'package:flutter_application_1/core/text_manager.dart';
+import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
+import 'package:flutter_application_1/features/note_editor/widgets/editor_top_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../core/colors_manager.dart';
-import '../../core/text_manager.dart';
-import '../home/cubit/home_cubit.dart';
-import 'widgets/editor_formatting_bar.dart';
-import 'widgets/editor_top_bar.dart';
 
 class NoteEditorScreen extends StatefulWidget {
   const NoteEditorScreen({super.key});
@@ -15,21 +13,28 @@ class NoteEditorScreen extends StatefulWidget {
 }
 
 class _NoteEditorScreenState extends State<NoteEditorScreen> {
-  final _titleController = TextEditingController();
-  final _bodyController = TextEditingController();
+  late TextEditingController titleController;
+  late TextEditingController bodyController;
+
+  @override
+  void initState() {
+    super.initState();
+    titleController = TextEditingController();
+    bodyController = TextEditingController();
+  }
 
   @override
   void dispose() {
-    _titleController.dispose();
-    _bodyController.dispose();
+    titleController.dispose();
+    bodyController.dispose();
     super.dispose();
   }
 
-  void _save() {
+  void save() {
     context.read<HomeCubit>().addNote(
-          title: _titleController.text,
-          body: _bodyController.text,
-        );
+      title: titleController.text,
+      body: bodyController.text,
+    );
     Navigator.pop(context);
   }
 
@@ -41,10 +46,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            EditorTopBar(
-              onBack: () => Navigator.pop(context),
-              onSave: _save,
-            ),
+            EditorTopBar(onBack: () => Navigator.pop(context), onSave: save),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -52,37 +54,33 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     TextField(
-                      controller: _titleController,
-                      style: TextManager.style,
+                      controller: titleController,
+                      style: TextManager.editorStyle,
                       cursorColor: ColorsManager.text,
                       decoration: const InputDecoration(
                         hintText: 'Title',
-                        hintStyle: TextManager.style,
+                        hintStyle: TextManager.editorStyle,
                         border: InputBorder.none,
                       ),
-                      textInputAction: TextInputAction.next,
                     ),
                     const SizedBox(height: 8),
                     Expanded(
                       child: TextField(
-                        controller: _bodyController,
-                        style: TextManager.style,
+                        controller: bodyController,
+                        style: TextManager.editorStyle,
                         cursorColor: ColorsManager.text,
                         decoration: const InputDecoration(
                           hintText: 'Type something...',
-                          hintStyle: TextManager.style,
+                          hintStyle: TextManager.editorStyle,
                           border: InputBorder.none,
                         ),
                         maxLines: null,
-                        expands: true,
-                        textAlignVertical: TextAlignVertical.top,
                       ),
                     ),
                   ],
                 ),
               ),
             ),
-            const EditorFormattingBar(),
           ],
         ),
       ),

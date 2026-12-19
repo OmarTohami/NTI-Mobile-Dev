@@ -6,11 +6,7 @@ class EditorTopBar extends StatelessWidget {
   final VoidCallback onBack;
   final VoidCallback onSave;
 
-  const EditorTopBar({
-    super.key,
-    required this.onBack,
-    required this.onSave,
-  });
+  const EditorTopBar({super.key, required this.onBack, required this.onSave});
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +16,12 @@ class EditorTopBar extends StatelessWidget {
         children: [
           IconButton(
             onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_ios_new, color: ColorsManager.text),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: ColorsManager.text,
+            ),
           ),
           const Spacer(),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.visibility_outlined, color: ColorsManager.text),
-          ),
           IconButton(
             onPressed: onSave,
             icon: const Icon(Icons.save_outlined, color: ColorsManager.text),

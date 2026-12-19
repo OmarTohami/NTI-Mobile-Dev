@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/colors_manager.dart';
+import 'package:flutter_application_1/core/text_manager.dart';
+import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
+import 'package:flutter_application_1/features/home/cubit/states.dart';
+import 'package:flutter_application_1/features/home/widgets/note_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../core/colors_manager.dart';
-import '../note_editor/note_screen.dart';
-import 'cubit/home_cubit.dart';
-import 'cubit/home_state.dart';
-import 'widgets/home_header.dart';
-import 'widgets/note_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -18,34 +16,64 @@ class HomeScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const HomeHeader(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+              child: Row(
+                children: [Text('Notes', style: TextManager.headerStyle)],
+              ),
+            ),
             Expanded(
-              child: BlocConsumer<HomeCubit, HomeState>(
+              child: BlocConsumer<HomeCubit, HomeStates>(
                 listener: (context, state) {
-                  if (state.openEditor) {
-                    context.read<HomeCubit>().editorOpened();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => BlocProvider.value(
-                          value: context.read<HomeCubit>(),
-                          child: const NoteEditorScreen(),
+                  if (state is HomeOpenEditor) {
+                    Navigator.pushNamed(context, 'editor_screen');
+                  }
+                  if (state is HomeDeleted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text(
+                          'Note deleted',
+                          style: TextStyle(color: ColorsManager.delete),
                         ),
                       ),
                     );
                   }
                 },
                 builder: (context, state) {
-                  if (state.notes.isEmpty) {
-                    return const SizedBox.shrink();
-                  }
-
                   return ListView.separated(
                     padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
                     itemCount: state.notes.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) =>
-                        NoteCard(note: state.notes[index]),
+                    separatorBuilder: (context, state) =>
+                        const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final note = state.notes[index];
+                      return Dismissible(
+                        key: ObjectKey(note),
+                        direction: DismissDirection.horizontal,
+                        background: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          alignment: Alignment.centerLeft,
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: const Icon(Icons.delete, color: Colors.white),
+                        ),
+                        secondaryBackground: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          alignment: Alignment.centerRight,
+                          padding: const EdgeInsets.symmetric(horizontal: 20),
+                          child: const Icon(Icons.delete, color: Colors.white),
+                        ),
+                        onDismissed: (state) {
+                          context.read<HomeCubit>().deleteNote(index);
+                        },
+                        child: NoteCard(note: note),
+                      );
+                    },
                   );
                 },
               ),
@@ -54,7 +82,7 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.read<HomeCubit>().requestOpenEditor(),
+        onPressed: () => context.read<HomeCubit>().openEditor(),
         backgroundColor: ColorsManager.text,
         foregroundColor: ColorsManager.background,
         shape: const CircleBorder(),
