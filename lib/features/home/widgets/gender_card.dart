@@ -18,24 +18,26 @@ class GenderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: ontap,
-        child: Container(
-          padding: EdgeInsets.symmetric(vertical: 25),
-          margin: EdgeInsets.symmetric(horizontal: 5),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? ColorsManager.secColor
-                : Colors.grey.withValues(alpha: 0.2),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Column(
-            children: [
-              Icon(icon, size: 110, color: Colors.white),
-              Text(title, style: StyleManager.white30Bold),
-            ],
-          ),
+    final size = MediaQuery.sizeOf(context);
+    final h = size.height;
+    final w = size.width;
+
+    return GestureDetector(
+      onTap: ontap,
+      child: Container(
+        width: w * 0.47,
+        padding: EdgeInsets.symmetric(vertical: h * 0.03),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? ColorsManager.secColor
+              : Colors.grey.withValues(alpha: 0.2),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          children: [
+            Icon(icon, size: h * 0.12, color: Colors.white),
+            Text(title, style: StyleManager.white30Bold),
+          ],
         ),
       ),
     );

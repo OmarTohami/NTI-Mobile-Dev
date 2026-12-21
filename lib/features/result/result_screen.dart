@@ -9,6 +9,9 @@ class ResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final model = ModalRoute.of(context)!.settings.arguments as BmiModel;
+    final size = MediaQuery.sizeOf(context);
+    final h = size.height;
+    final w = size.width;
 
     return Scaffold(
       backgroundColor: ColorsManager.primalryColor,
@@ -20,7 +23,7 @@ class ResultScreen extends StatelessWidget {
         shadowColor: Colors.black,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(28),
+        padding: EdgeInsets.all(w * 0.06),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -32,47 +35,47 @@ class ResultScreen extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Column(
-                  mainAxisAlignment: .spaceEvenly,
-                  children: [
-                    Text(
-                      model.category,
-                      style: TextStyle(
-                        color: model.categoryColor,
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold,
-                      ),
+            SizedBox(height: h * 0.02),
+            Container(
+              width: w * 0.88,
+              height: h * 0.6,
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisAlignment: .spaceEvenly,
+                children: [
+                  Text(
+                    model.category,
+                    style: TextStyle(
+                      color: model.categoryColor,
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
                     ),
-                    Text(
-                      model.bmi.toStringAsFixed(1),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 80,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  ),
+                  Text(
+                    model.bmi.toStringAsFixed(1),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 80,
+                      fontWeight: FontWeight.bold,
                     ),
-                    Text(
-                      model.message,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.grey, fontSize: 18),
-                    ),
-                  ],
-                ),
+                  ),
+                  Text(
+                    model.message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.grey, fontSize: 18),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 16),
+            SizedBox(height: h * 0.02),
           ],
         ),
       ),
       bottomNavigationBar: SizedBox(
-        height: 130,
+        height: h * 0.12,
         width: double.infinity,
         child: ElevatedButton(
           onPressed: () {

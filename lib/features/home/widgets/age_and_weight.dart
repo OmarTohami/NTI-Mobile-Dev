@@ -19,47 +19,49 @@ class AgeAndWieghtCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 25),
-        margin: const EdgeInsets.symmetric(horizontal: 5),
-        decoration: BoxDecoration(
-          color: Colors.grey.withValues(alpha: 0.2),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Column(
-          children: [
-            Text(
-              isAge ? 'Age' : 'Weight',
-              style: StyleManager.white30Bold,
-            ),
-            Text(
-              isAge ? age.toString() : weight.toString(),
-              style: StyleManager.white30Bold,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                ElevatedButton(
-                  onPressed: onDecrement,
-                  style: ElevatedButton.styleFrom(
-                    elevation: 10,
-                    shape: const CircleBorder(),
-                  ),
-                  child: const Icon(Icons.remove),
+    final size = MediaQuery.sizeOf(context);
+    final h = size.height;
+    final w = size.width;
+
+    return Container(
+      width: w * 0.47,
+      padding: EdgeInsets.symmetric(vertical: h * 0.03),
+      decoration: BoxDecoration(
+        color: Colors.grey.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          Text(
+            isAge ? 'Age' : 'Weight',
+            style: StyleManager.white30Bold,
+          ),
+          Text(
+            isAge ? age.toString() : weight.toString(),
+            style: StyleManager.white30Bold,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              ElevatedButton(
+                onPressed: onDecrement,
+                style: ElevatedButton.styleFrom(
+                  elevation: 10,
+                  shape: const CircleBorder(),
                 ),
-                ElevatedButton(
-                  onPressed: onIncrement,
-                  style: ElevatedButton.styleFrom(
-                    elevation: 10,
-                    shape: const CircleBorder(),
-                  ),
-                  child: const Icon(Icons.add),
+                child: const Icon(Icons.remove),
+              ),
+              ElevatedButton(
+                onPressed: onIncrement,
+                style: ElevatedButton.styleFrom(
+                  elevation: 10,
+                  shape: const CircleBorder(),
                 ),
-              ],
-            ),
-          ],
-        ),
+                child: const Icon(Icons.add),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

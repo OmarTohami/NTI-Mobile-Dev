@@ -10,9 +10,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-  
+
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final h = size.height;
+    final w = size.width;
+
     return Scaffold(
       backgroundColor: ColorsManager.primalryColor,
       appBar: AppBar(
@@ -23,13 +27,14 @@ class HomeScreen extends StatelessWidget {
         shadowColor: Colors.black,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: EdgeInsets.all(w * 0.02),
         child: Column(
           children: [
-            SizedBox(height: 25),
+            SizedBox(height: h * 0.03),
             BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
                 return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     GenderCard(
                       icon: Icons.male,
@@ -51,9 +56,9 @@ class HomeScreen extends StatelessWidget {
                 );
               },
             ),
-            SizedBox(height: 25),
+            SizedBox(height: h * 0.03),
             Container(
-              padding: EdgeInsets.symmetric(vertical: 20),
+              padding: EdgeInsets.symmetric(vertical: h * 0.025),
               decoration: BoxDecoration(
                 color: Colors.grey.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(10),
@@ -81,10 +86,11 @@ class HomeScreen extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(height: 25),
+            SizedBox(height: h * 0.03),
             BlocBuilder<HomeCubit, HomeState>(
               builder: (context, state) {
                 return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     AgeAndWieghtCard(
                       isAge: true,
@@ -108,7 +114,7 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: SizedBox(
-        height: 130,
+        height: h * 0.12,
         width: double.infinity,
         child: ElevatedButton(
           onPressed: () {

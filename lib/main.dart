@@ -16,7 +16,7 @@ class FirstApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => HomeCubit(
-        HomeState(age: 20, height: 150, weight: 80, gender: 'Male'),
+        HomeState(age: 20, height: 150, weight: 80, gender: 'male'),
       ),
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
