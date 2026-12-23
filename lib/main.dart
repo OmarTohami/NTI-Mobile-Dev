@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/core/note_model.dart';
 import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
 import 'package:flutter_application_1/features/home/home_screen.dart';
 import 'package:flutter_application_1/features/note_editor/note_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapter(NoteAdapter());
+  await Hive.openBox<Note>('notesBox');
   runApp(const NotesApp());
 }
 

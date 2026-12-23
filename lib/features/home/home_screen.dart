@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/colors_manager.dart';
-import 'package:flutter_application_1/core/text_manager.dart';
+import 'package:flutter_application_1/core/style_manager.dart';
 import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
 import 'package:flutter_application_1/features/home/cubit/states.dart';
 import 'package:flutter_application_1/features/home/widgets/note_card.dart';
@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
               child: Row(
-                children: [Text('Notes', style: TextManager.headerStyle)],
+                children: [Text('Notes', style: StyleManager.headerStyle)],
               ),
             ),
             Expanded(

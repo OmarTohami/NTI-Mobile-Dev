@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/colors_manager.dart';
-import 'package:flutter_application_1/core/text_manager.dart';
+import 'package:flutter_application_1/core/style_manager.dart';
 import 'package:flutter_application_1/features/home/cubit/home_cubit.dart';
 import 'package:flutter_application_1/features/note_editor/widgets/editor_top_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -55,11 +55,11 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                   children: [
                     TextField(
                       controller: titleController,
-                      style: TextManager.editorStyle,
+                      style: StyleManager.editorStyle,
                       cursorColor: ColorsManager.text,
                       decoration: const InputDecoration(
                         hintText: 'Title',
-                        hintStyle: TextManager.editorStyle,
+                        hintStyle: StyleManager.editorStyle,
                         border: InputBorder.none,
                       ),
                     ),
@@ -67,11 +67,11 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                     Expanded(
                       child: TextField(
                         controller: bodyController,
-                        style: TextManager.editorStyle,
+                        style: StyleManager.editorStyle,
                         cursorColor: ColorsManager.text,
                         decoration: const InputDecoration(
                           hintText: 'Type something...',
-                          hintStyle: TextManager.editorStyle,
+                          hintStyle: StyleManager.editorStyle,
                           border: InputBorder.none,
                         ),
                         maxLines: null,

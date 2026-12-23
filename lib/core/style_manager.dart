@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/colors_manager.dart';
 
-class TextManager {
+class StyleManager {
   static const TextStyle headerStyle = TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.bold,

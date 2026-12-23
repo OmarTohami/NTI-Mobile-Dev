@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/core/note_model.dart';
-import 'package:flutter_application_1/core/text_manager.dart';
+import 'package:flutter_application_1/core/style_manager.dart';
 
 class NoteCard extends StatelessWidget {
   final Note note;
@@ -18,9 +18,9 @@ class NoteCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(note.title, style: TextManager.cardStyle),
+          Text(note.title, style: StyleManager.cardStyle),
           const SizedBox(height: 4),
-          Text(note.body, style: TextManager.cardStyle),
+          Text(note.body, style: StyleManager.cardStyle),
         ],
       ),
     );
