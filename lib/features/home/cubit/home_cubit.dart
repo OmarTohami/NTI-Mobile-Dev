@@ -1,27 +1,14 @@
 import 'package:flutter_application_1/core/data_source/hive_data_source.dart';
-import 'package:flutter_application_1/features/home/cubit/states.dart';
-import 'package:flutter_application_1/features/home/models/user_model.dart';
+import 'package:flutter_application_1/features/auth/models/auth_model.dart';
+import 'package:flutter_application_1/features/home/cubit/home_states.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(super.initialState);
-  final HiveDataSource _dataSource = HiveDataSource();
-
-  // Save
-  Future<void> saveUser(UserModel user) async {
-    await _dataSource.create(user);
-    emit(SaveState());
+class HomeCubit extends Cubit<HomeStates> {
+  HiveDataSource dataSource = HiveDataSource();
+  HomeCubit() : super(HomeInit()) {
+    final data = dataSource.read();
+    emit(HomeData(authModel: data));
   }
 
-  // Get
-  void getUser() {
-    UserModel? user = _dataSource.read();
-    emit(GetState(user: user));
-  }
-
-  // Delete
-  Future<void> deleteUser() async {
-    await _dataSource.delete();
-    emit(DeleteState());
-  }
+  AuthModel? auth;
 }
